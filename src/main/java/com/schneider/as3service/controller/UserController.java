@@ -35,6 +35,11 @@ public class UserController {
 	@GetMapping
 	public List<User> getAllUsers() {
 		Setting setting = settingService.settingByDescription("SERVER_PROD");
+        log.trace("Log level: TRACE");
+        log.info("Log level: INFO");
+        log.debug("Log level: DEBUG");
+        log.error("Log level: ERROR");
+        log.warn("Log level: WARN");
 		log.info("Settings read {}", setting.getValue());
 		log.info("retrieving all users");
 		return users;
